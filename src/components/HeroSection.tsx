@@ -23,7 +23,7 @@ const HeroSection = () => {
 
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4">
             <span className="text-foreground">Hi, I'm </span>
-            <span className="text-gradient">Developer</span>
+            <span className="text-gradient">Narasimha</span>
           </h1>
 
           <p className="font-mono text-lg md:text-xl text-primary mb-6">
