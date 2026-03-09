@@ -8,7 +8,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -25,9 +25,17 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Deploy using my custom action
-        uses: admin1439/test_dummy@main
-        with:
-          server: ${{ secrets.ME_FTP_SERVER }}
-          username: ${{ secrets.ME_FTP_USERNAME }}
-          password: ${{ secrets.ME_FTP_PASSWORD }}
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install lftp -y
+
+      - name: Deploy dist to cPanel via FTP
+        run: |
+          lftp -c "
+          set ssl:verify-certificate no;
+          set ftp:ssl-allow yes;
+          set net:max-retries 3;
+          set net:timeout 30;
+          open -u ${{ secrets.ME_FTP_USERNAME }},${{ secrets.ME_FTP_PASSWORD }} ${{ secrets.ME_FTP_SERVER }};
+          mirror -R --no-symlinks --parallel=5 --delete dist/ /;
+          bye
+          "
