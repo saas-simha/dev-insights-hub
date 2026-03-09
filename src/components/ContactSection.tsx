@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, Linkedin, ArrowUpRight } from "lucide-react";
 
 const links = [
-  { label: "Email", href: "mailto:developer@example.com", icon: Mail, value: "developer@example.com" },
-  { label: "GitHub", href: "https://github.com", icon: Github, value: "github.com/developer" },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin, value: "linkedin.com/in/developer" },
+  { label: "Email", href: "mailto:narasimharao.gali1439@gmail.com", icon: Mail, value: "narasimharao.gali1439@gmail.com" },
+  { label: "Phone", href: "tel:+917981161781", icon: Phone, value: "+91 7981161781" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/galinarasimharao", icon: Linkedin, value: "linkedin.com/in/galinarasimharao" },
 ];
 
 const ContactSection = () => {
