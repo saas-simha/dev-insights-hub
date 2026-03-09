@@ -1,0 +1,33 @@
+name: Publish website to cPanel
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build project
+        run: npm run build
+
+      - name: Deploy using my custom action
+        uses: admin1439/test_dummy@main
+        with:
+          server: ${{ secrets.ME_FTP_SERVER }}
+          username: ${{ secrets.ME_FTP_USERNAME }}
+          password: ${{ secrets.ME_FTP_PASSWORD }}
