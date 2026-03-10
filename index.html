@@ -9,6 +9,30 @@
     <meta property="og:title" content="Dev Portfolio" />
     <meta property="og:description" content="Full Stack Developer, DevOps Engineer & Technical Trainer" />
     <meta property="og:type" content="website" />
+    <script>
+      // Disable right-click
+      document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+      // Disable dev tool shortcuts
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'F12') { e.preventDefault(); return false; }
+        if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) { e.preventDefault(); return false; }
+        if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) { e.preventDefault(); return false; }
+        if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) { e.preventDefault(); return false; }
+        if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) { e.preventDefault(); return false; }
+      });
+
+      // DevTools detection
+      (function() {
+        var threshold = 160;
+        var check = function() {
+          var w = window.outerWidth - window.innerWidth > threshold;
+          var h = window.outerHeight - window.innerHeight > threshold;
+          if (w || h) { window.location.href = '/'; }
+        };
+        setInterval(check, 1500);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
