@@ -5,10 +5,12 @@ import ProjectsSection from "@/components/ProjectsSection";
 import DashboardSection from "@/components/DashboardSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import TechSpace from "@/components/three/TechSpace";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative min-h-screen">
+      <TechSpace />
       <Navbar />
       <HeroSection />
       <AboutSection />

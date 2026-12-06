@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import NeuralSphere from "@/components/three/NeuralSphere";
+import TechGlobe from "@/components/three/TechGlobe";
+import { TECH } from "@/components/three/tech";
 
 const roles = ["Full Stack Developer", "DevOps Engineer", "AI Builder", "Technical Trainer"];
 
@@ -82,9 +83,12 @@ const HeroSection = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="relative order-1 lg:order-2 h-72 sm:h-96 lg:h-[34rem]"
+          className="relative order-1 lg:order-2 h-80 sm:h-[26rem] lg:h-[38rem]"
         >
-          <NeuralSphere className="absolute inset-0 h-full w-full" />
+          <TechGlobe className="absolute inset-0 h-full w-full" />
+          <p className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-muted-foreground/70">
+            drag to spin · {TECH.length} technologies
+          </p>
         </motion.div>
       </div>
 
