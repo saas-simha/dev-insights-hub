@@ -95,6 +95,14 @@ export default {
           "0%": { width: "0" },
           "100%": { width: "100%" },
         },
+        "orbit": {
+          from: { transform: "rotateY(0deg)" },
+          to: { transform: "rotateY(360deg)" },
+        },
+        "grid-move": {
+          from: { backgroundPosition: "0 0" },
+          to: { backgroundPosition: "0 60px" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -102,6 +110,9 @@ export default {
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
         "float": "float 6s ease-in-out infinite",
         "typing": "typing 3s steps(40) forwards",
+        "orbit": "orbit 28s linear infinite",
+        "orbit-reverse": "orbit 28s linear infinite reverse",
+        "grid-move": "grid-move 2.5s linear infinite",
       },
     },
   },

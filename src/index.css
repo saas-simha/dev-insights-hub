@@ -47,34 +47,34 @@
   }
 
   .dark {
-    --background: 220 25% 6%;
-    --foreground: 220 15% 90%;
-    --card: 220 25% 9%;
-    --card-foreground: 220 15% 90%;
-    --popover: 220 25% 9%;
-    --popover-foreground: 220 15% 90%;
-    --primary: 168 80% 42%;
-    --primary-foreground: 220 30% 6%;
-    --secondary: 220 20% 14%;
-    --secondary-foreground: 220 15% 90%;
-    --muted: 220 20% 14%;
-    --muted-foreground: 220 10% 55%;
-    --accent: 168 80% 42%;
-    --accent-foreground: 220 30% 6%;
-    --destructive: 0 62% 30%;
+    --background: 240 35% 4%;
+    --foreground: 220 20% 94%;
+    --card: 240 28% 9%;
+    --card-foreground: 220 20% 94%;
+    --popover: 240 28% 9%;
+    --popover-foreground: 220 20% 94%;
+    --primary: 190 95% 55%;
+    --primary-foreground: 240 35% 5%;
+    --secondary: 240 22% 14%;
+    --secondary-foreground: 220 20% 92%;
+    --muted: 240 22% 14%;
+    --muted-foreground: 225 12% 64%;
+    --accent: 265 85% 68%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 20% 16%;
-    --input: 220 20% 16%;
-    --ring: 168 80% 42%;
+    --border: 240 20% 16%;
+    --input: 240 20% 16%;
+    --ring: 190 95% 55%;
 
-    --terminal-green: 168 80% 50%;
-    --terminal-cyan: 188 80% 55%;
-    --terminal-amber: 38 92% 65%;
-    --terminal-purple: 265 70% 65%;
-    --terminal-pink: 330 70% 65%;
+    --terminal-green: 158 80% 52%;
+    --terminal-cyan: 190 95% 55%;
+    --terminal-amber: 38 95% 62%;
+    --terminal-purple: 265 85% 68%;
+    --terminal-pink: 320 85% 65%;
 
-    --glow-primary: 0 0 40px hsl(168 80% 42% / 0.2);
-    --glow-cyan: 0 0 40px hsl(188 80% 50% / 0.2);
+    --glow-primary: 0 0 40px hsl(190 95% 55% / 0.25);
+    --glow-cyan: 0 0 40px hsl(265 85% 68% / 0.25);
 
     --sidebar-background: 220 25% 6%;
     --sidebar-foreground: 220 15% 90%;
@@ -99,6 +99,15 @@
   }
 }
 
+@layer base {
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(var(--terminal-purple) / 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 60%, hsl(var(--terminal-cyan) / 0.06), transparent);
+    background-attachment: fixed;
+  }
+}
+
 @layer utilities {
   .font-mono {
     font-family: 'JetBrains Mono', monospace;
@@ -107,7 +116,12 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-terminal-green to-terminal-cyan;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-terminal-cyan via-terminal-purple to-terminal-pink;
+  }
+  /* Extruded look for gradient text (drop-shadow works with background-clip: text) */
+  .text-3d {
+    filter: drop-shadow(0 2px 0 hsl(265 70% 35%)) drop-shadow(0 4px 0 hsl(265 70% 25%))
+      drop-shadow(0 14px 30px hsl(var(--terminal-purple) / 0.45));
   }
   .card-glow {
     box-shadow: var(--glow-primary);
@@ -115,10 +129,42 @@
   .card-glow-cyan {
     box-shadow: var(--glow-cyan);
   }
+  .glass-card {
+    background: hsl(var(--card) / 0.55);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.06),
+      0 24px 60px -24px rgb(0 0 0 / 0.7);
+  }
+  .btn-3d {
+    @apply text-white bg-gradient-to-r from-terminal-cyan via-terminal-purple to-terminal-pink transition-all;
+    background-size: 200% 100%;
+    box-shadow: 0 5px 0 hsl(265 60% 30%), 0 14px 30px -8px hsl(var(--terminal-purple) / 0.6);
+  }
+  .btn-3d:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 hsl(265 60% 30%), 0 20px 40px -8px hsl(var(--terminal-purple) / 0.7);
+  }
+  .btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 hsl(265 60% 30%), 0 6px 14px -6px hsl(var(--terminal-purple) / 0.6);
+  }
+  .section-kicker {
+    @apply font-mono text-xs uppercase tracking-[0.3em] text-terminal-cyan mb-3;
+  }
   .grid-bg {
-    background-image: 
+    background-image:
       linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
       linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .grid-floor {
+    background-image:
+      linear-gradient(hsl(var(--terminal-purple) / 0.45) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--terminal-cyan) / 0.35) 1px, transparent 1px);
     background-size: 60px 60px;
   }
 }

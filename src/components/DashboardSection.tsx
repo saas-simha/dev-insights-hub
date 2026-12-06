@@ -51,10 +51,10 @@ const DashboardSection = () => {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
+          <p className="section-kicker">03 — learning in public</p>
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             <span className="text-gradient">Developer Dashboard</span>
           </h2>
-          <div className="w-16 h-1 bg-primary rounded-full mb-4" />
           <p className="text-muted-foreground max-w-xl mb-12">
             A self-improving dashboard that tracks learning, analyzes queries, and recommends projects.
           </p>
@@ -75,7 +75,7 @@ const DashboardSection = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Ask the AI agent anything..."
-            className="w-full rounded-lg border border-border bg-card px-12 py-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+            className="w-full rounded-lg glass-card px-12 py-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
           />
           <Sparkles size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-primary animate-pulse-glow" />
         </motion.form>
@@ -87,7 +87,7 @@ const DashboardSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="rounded-xl border border-border bg-card p-6"
+            className="rounded-xl glass-card p-6 transition-transform duration-300 hover:-translate-y-1"
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="rounded-lg bg-secondary/50 p-2 text-terminal-cyan">
@@ -162,7 +162,7 @@ const DashboardSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="rounded-xl border border-border bg-card p-6"
+            className="rounded-xl glass-card p-6 transition-transform duration-300 hover:-translate-y-1"
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="rounded-lg bg-secondary/50 p-2 text-terminal-purple">
@@ -197,7 +197,7 @@ const DashboardSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="rounded-xl border border-border bg-card p-6"
+            className="rounded-xl glass-card p-6 transition-transform duration-300 hover:-translate-y-1"
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="rounded-lg bg-secondary/50 p-2 text-terminal-amber">
