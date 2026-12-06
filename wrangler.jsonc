@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dev-insights-hub",
+  "compatibility_date": "2025-09-01",
+  // Build the Vite app before deploying (deploy command is `npx wrangler deploy`)
+  "build": {
+    "command": "npm run build"
+  },
+  // Static site: serve the Vite output directly, with SPA fallback for client-side routes
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
