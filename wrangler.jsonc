@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dev-insights-hub",
   "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
   // Build the Vite app before deploying (deploy command is `npx wrangler deploy`)
   "build": {
     "command": "npm run build"
