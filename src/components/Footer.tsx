@@ -1,19 +1,28 @@
-import { Terminal } from "lucide-react";
+import { profile } from "@/content/profile";
+import SectionLink from "@/components/SectionLink";
 
-const Footer = () => {
-  return (
-    <footer className="border-t border-border py-8">
-      <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 font-mono text-sm text-muted-foreground">
-          <Terminal size={16} className="text-primary" />
-          <span>Narasimha © {new Date().getFullYear()}</span>
-        </div>
-        <p className="font-mono text-xs text-muted-foreground">
-          Developed by <span className="text-foreground font-medium">Narasimha</span>
-        </p>
+const Footer = () => (
+  <footer className="border-t border-border py-10">
+    <div className="container-page flex flex-col gap-4 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+      <p>
+        © {new Date().getFullYear()} {profile.name} ·{" "}
+        <a href={profile.company.url} target="_blank" rel="noopener noreferrer" className="hover:text-heading">
+          {profile.company.name}
+        </a>
+      </p>
+      <div className="flex gap-5">
+        <a href={`mailto:${profile.email}`} className="hover:text-heading">
+          Email
+        </a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-heading">
+          LinkedIn
+        </a>
+        <SectionLink section="home" className="hover:text-heading">
+          Back to top
+        </SectionLink>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

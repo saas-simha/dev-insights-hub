@@ -1,111 +1,66 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Mail, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import TechGlobe from "@/components/three/TechGlobe";
-import { TECH } from "@/components/three/tech";
+import ApiLedScene from "@/components/visual/ApiLedScene";
+import SectionLink from "@/components/SectionLink";
+import { certifications, experience, profile } from "@/content/profile";
 
-const roles = ["Full Stack Developer", "DevOps Engineer", "AI Builder", "Technical Trainer"];
+const facts = [
+  { value: `${profile.yearsExperience} years`, label: "MuleSoft integration" },
+  { value: `${certifications.length} certifications`, label: "MuleSoft Developer L1 & L2" },
+  { value: [...new Set(experience.map((r) => r.company))].join(" · "), label: "Enterprise experience" },
+];
 
-const HeroSection = () => {
-  return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Ambient light */}
-      <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-terminal-purple/20 blur-[140px] animate-pulse-glow" />
-      <div
-        className="absolute -bottom-40 -right-20 w-[32rem] h-[32rem] rounded-full bg-terminal-cyan/15 blur-[140px] animate-pulse-glow"
-        style={{ animationDelay: "1.5s" }}
-      />
+const HeroSection = () => (
+  <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+    {/* restrained backdrop: a faint blueprint grid fading out */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(hsl(var(--border))_1px,transparent_1px),linear-gradient(90deg,hsl(var(--border))_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,black,transparent)]"
+    />
 
-      {/* 3D perspective grid floor */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] [perspective:500px] [mask-image:linear-gradient(to_top,black,transparent)]">
-        <div className="absolute inset-x-[-50%] bottom-[-20%] h-[160%] grid-floor [transform:rotateX(62deg)] [transform-origin:bottom] motion-safe:animate-grid-move" />
-      </div>
+    <div className="container-page relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }}>
+        <p className="eyebrow">{profile.name}</p>
+        <h1 id="hero-title" className="text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-[3.25rem]">
+          Engineering enterprise systems.
+          <span className="block text-muted-foreground">Building intelligent solutions.</span>
+        </h1>
+        <p className="mt-6 text-sm font-medium text-heading">{profile.roles.join("  ·  ")}</p>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{profile.summary}</p>
 
-      <div className="container mx-auto px-6 pt-28 pb-16 relative z-10 grid lg:grid-cols-2 gap-8 items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center lg:text-left order-2 lg:order-1"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full glass-card px-4 py-2 mb-8">
-            <Sparkles size={14} className="text-terminal-cyan" />
-            <span className="font-mono text-xs sm:text-sm text-muted-foreground">AI · Full Stack · Cloud</span>
-          </div>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button asChild size="lg" className="gap-2">
+            <SectionLink section="projects">
+              View my work <ArrowRight size={16} aria-hidden="true" />
+            </SectionLink>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="border-border bg-transparent hover:bg-secondary">
+            <SectionLink section="contact">Contact me</SectionLink>
+          </Button>
+        </div>
 
-          <h1 className="text-5xl md:text-7xl xl:text-8xl font-bold tracking-tight mb-6 leading-[0.95]">
-            <span className="block text-foreground">Hi, I'm</span>
-            <span className="block text-gradient text-3d">Narasimha</span>
-          </h1>
+        <dl className="mt-12 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt className="text-xs text-muted-foreground">{f.label}</dt>
+              <dd className="mt-1 text-sm font-semibold text-heading">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </motion.div>
 
-          <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6">
-            {roles.map((role, i) => (
-              <motion.span
-                key={role}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 + i * 0.1 }}
-                className="rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-xs md:text-sm text-primary"
-              >
-                {role}
-              </motion.span>
-            ))}
-          </div>
-
-          <p className="max-w-xl mx-auto lg:mx-0 text-muted-foreground text-base md:text-lg leading-relaxed mb-10">
-            Building CRM systems, developer tools and AI-powered applications.
-            Passionate about automation, cloud infrastructure and empowering
-            teams through technical training.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <Button asChild size="lg" className="btn-3d font-mono gap-2 px-8">
-              <a href="#projects">
-                <ArrowDown size={18} />
-                View Projects
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="glass-card border-white/10 text-foreground hover:bg-white/5 hover:text-terminal-cyan font-mono gap-2 px-8"
-            >
-              <a href="#contact">
-                <Mail size={18} />
-                Contact
-              </a>
-            </Button>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="relative order-1 lg:order-2 h-80 sm:h-[26rem] lg:h-[38rem]"
-        >
-          <TechGlobe className="absolute inset-0 h-full w-full" />
-          <p className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-muted-foreground/70">
-            drag to spin · {TECH.length} technologies
-          </p>
-        </motion.div>
-      </div>
-
-      <motion.a
-        href="#about"
-        aria-label="Scroll to About"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-      >
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }}>
-          <ArrowDown size={20} className="text-muted-foreground" />
-        </motion.div>
-      </motion.a>
-    </section>
-  );
-};
+      <motion.figure initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }} className="relative">
+        <div className="panel relative aspect-[16/11] w-full overflow-hidden bg-surface-2 lg:aspect-[5/4]">
+          <ApiLedScene className="absolute inset-0 h-full w-full" />
+        </div>
+        <figcaption className="mt-3 text-xs text-muted-foreground">
+          API-led connectivity — the integration pattern I design and support: Experience, Process and System APIs
+          between channels and enterprise systems.
+        </figcaption>
+      </motion.figure>
+    </div>
+  </section>
+);
 
 export default HeroSection;
