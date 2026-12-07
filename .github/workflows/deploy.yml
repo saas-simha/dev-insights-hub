@@ -1,8 +1,9 @@
 name: Publish website to cPanel
 
-# Manual only: the site is now deployed to Cloudflare by cloudflare-deploy.yml.
-# Its FTP login fails, and `mirror --delete` to / could remove other files on the host.
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
