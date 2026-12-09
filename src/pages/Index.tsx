@@ -40,13 +40,13 @@ const Index = () => {
       </a>
       <Navbar />
       <main id="main">
-        {/* Skills and work first, then the person behind them. */}
+        {/* Who I am first, then skills and work. */}
         <HeroSection />
+        <AboutSection />
         <ExpertiseSection />
         <ProjectsSection />
         <LabsSection />
         <ExperienceSection />
-        <AboutSection />
         <TrainingSection />
         <GsrSection />
         <JournalSection />

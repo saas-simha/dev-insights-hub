@@ -25,7 +25,7 @@ const renderAt = (path: string) =>
     </ThemeProvider>,
   );
 
-const HOME_ORDER = ["home", "expertise", "projects", "labs", "experience", "about", "training", "gsr", "contact"];
+const HOME_ORDER = ["home", "about", "expertise", "projects", "labs", "experience", "training", "gsr", "contact"];
 
 describe("home page", () => {
   it("renders every approved section and hides the empty journal", () => {
@@ -36,7 +36,7 @@ describe("home page", () => {
     expect(container.querySelector("#journal")).toBeNull();
   });
 
-  it("shows skills and work before experience and background", () => {
+  it("shows About right after the hero, then skills and work", () => {
     const { container } = renderAt("/");
     const ids = [...container.querySelectorAll("main > section")].map((el) => el.id);
     expect(ids).toEqual(HOME_ORDER);

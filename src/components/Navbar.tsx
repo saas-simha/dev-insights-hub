@@ -8,11 +8,11 @@ import SectionLink from "@/components/SectionLink";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
+  { id: "about", label: "About" },
   { id: "expertise", label: "Expertise" },
   { id: "projects", label: "Projects" },
   { id: "labs", label: "Labs" },
   { id: "experience", label: "Experience" },
-  { id: "about", label: "About" },
   { id: "training", label: "Training" },
   { id: "gsr", label: "GSR Technologies" },
   ...(journal.length ? [{ id: "journal", label: "Journal" }] : []),
