@@ -4,10 +4,8 @@
   "compatibility_date": "2025-09-01",
   "workers_dev": true,
   "preview_urls": false,
-  // Build the Vite app before deploying (deploy command is `npx wrangler deploy`)
-  "build": {
-    "command": "npm run build"
-  },
+  // No "build" block: Cloudflare Workers Builds runs `bun run build` first, then
+  // `npx wrangler deploy` just uploads ./dist (a build here would run it twice).
   // Static site: serve the Vite output directly, with SPA fallback for client-side routes
   "assets": {
     "directory": "./dist",
