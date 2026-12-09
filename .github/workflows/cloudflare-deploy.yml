@@ -1,10 +1,14 @@
 name: Deploy to Cloudflare Workers
 
-# Optional, manual: deploys to the dev-insights-hub Worker. The site itself is
-# published to cPanel by deploy.yml on every push. Needs two repository secrets:
+# Runs on every push to main (and on demand from the Actions tab): tests, builds
+# and deploys the site to the dev-insights-hub Worker. deploy.yml publishes the
+# same push to cPanel in parallel. Needs two repository secrets:
 #   CLOUDFLARE_API_TOKEN   - API token from the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  - the Cloudflare account ID
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
